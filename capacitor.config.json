@@ -1,0 +1,8 @@
+{
+  "appId": "com.example.isilani",
+  "appName": "İş İlanı",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}

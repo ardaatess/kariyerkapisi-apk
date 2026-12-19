@@ -1,0 +1,13 @@
+{
+  "name": "is-ilani-app",
+  "version": "1.0.0",
+  "description": "HTML, CSS, JS, Firebase ve Capacitor ile is ilani Android uygulamasi",
+  "scripts": {
+    "serve": "npx --yes serve www"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.0.0",
+    "@capacitor/cli": "^6.0.0",
+    "@capacitor/core": "^6.0.0"
+  }
+}
