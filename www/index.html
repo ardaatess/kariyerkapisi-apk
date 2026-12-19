@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>KariyerKapısı — İş İlanı</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon">K</div>
+        <div>
+          <h1>KariyerKapısı</h1>
+          <small id="headerSubtitle" class="muted"></small>
+        </div>
+      </div>
+      <button id="logoutBtn" class="btn btn-outline btn-sm hidden" type="button">Çıkış</button>
+    </header>
+
+    <!-- Giriş Ekranı Hero Banner -->
+    <section id="heroBanner" class="hero">
+      <div class="hero-overlay">
+        <span class="hero-badge">Türkiye'nin Modern İş Platformu</span>
+        <h2>Kariyerine Yeni Bir Adım At</h2>
+        <p>Doğrulanmış ilanları keşfet, CV'ni ekle, tek tıkla başvur veya ekibini büyüt.</p>
+      </div>
+    </section>
+
+    <!-- Giriş / Kayıt Ekranı -->
+    <section id="authSection" class="card">
+      <div class="tabs">
+        <button id="tabLogin" class="tab active" type="button">Giriş Yap</button>
+        <button id="tabRegister" class="tab" type="button">Kayıt Ol</button>
+      </div>
+
+      <form id="loginForm" class="stack">
+        <label>
+          E-posta
+          <input id="loginEmail" type="email" required placeholder="ornek@mail.com" />
+        </label>
+        <label>
+          Şifre
+          <input id="loginPassword" type="password" required placeholder="En az 6 karakter" />
+        </label>
+        <button class="btn btn-primary btn-block" type="submit">Giriş Yap</button>
+        <button id="forgotPasswordBtn" class="btn btn-link" type="button">Şifremi Unuttum</button>
+      </form>
+
+      <form id="registerForm" class="stack hidden">
+        <label>
+          Rol Seçin
+          <select id="registerRole" required>
+            <option value="seeker">İş Arayan</option>
+            <option value="employer">İşveren</option>
+          </select>
+        </label>
+        <label>
+          Ad Soyad
+          <input id="registerName" type="text" required maxlength="80" placeholder="Adınız Soyadınız" />
+        </label>
+        <div class="grid-2">
+          <label>
+            Telefon
+            <input id="registerPhone" type="tel" required maxlength="20" placeholder="05xx xxx xx xx" />
+          </label>
+          <label>
+            Şehir
+            <input id="registerCity" type="text" required maxlength="40" placeholder="Örn: Hatay" />
+          </label>
+        </div>
+        <label>
+          E-posta
+          <input id="registerEmail" type="email" required placeholder="ornek@mail.com" />
+        </label>
+        <label>
+          Şifre
+          <input id="registerPassword" type="password" required minlength="6" placeholder="En az 6 karakter" />
+        </label>
+        <button class="btn btn-primary btn-block" type="submit">Hesap Oluştur</button>
+      </form>
+
+      <p id="authMessage" class="message" role="status" aria-live="polite"></p>
+    </section>
+
+    <!-- Giriş Sonrası Uygulama -->
+    <section id="appSection" class="hidden">
+      <p id="appMessage" class="message" role="status" aria-live="polite"></p>
+
+      <!-- İŞ ARAYAN: İlanlar -->
+      <section id="jobsView" class="view hidden">
+        <div class="card stack filter-card">
+          <div class="section-head">
+            <h2>Güncel İlanlar</h2>
+            <span id="jobCountBadge" class="tag">0 ilan</span>
+          </div>
+          <input id="searchTitle" type="search" placeholder="Pozisyon veya şirket ara..." />
+          <div class="grid-2">
+            <input id="filterCity" type="text" placeholder="Şehir (örn. Hatay)" />
+            <input id="filterCategory" type="text" placeholder="Kategori (örn. Yazılım)" />
+          </div>
+          <select id="filterWorkType">
+            <option value="">Tüm çalışma şekilleri</option>
+            <option value="tam zamanlı">Tam Zamanlı</option>
+            <option value="yarı zamanlı">Yarı Zamanlı</option>
+            <option value="uzaktan">Uzaktan</option>
+            <option value="staj">Staj</option>
+          </select>
+        </div>
+        <div id="jobsList" class="stack mt-12"></div>
+      </section>
+
+      <!-- İŞ ARAYAN: Başvurularım -->
+      <section id="applicationsView" class="view hidden">
+        <div class="card">
+          <h2>Başvurularım</h2>
+          <div id="myApplicationsList" class="stack mt-12"></div>
+        </div>
+      </section>
+
+      <!-- İŞ ARAYAN: Favorilerim -->
+      <section id="favoritesView" class="view hidden">
+        <div class="card">
+          <h2>Favori İlanlarım</h2>
+          <div id="favoritesList" class="stack mt-12"></div>
+        </div>
+      </section>
+
+      <!-- İŞVEREN: İlan Ekle / Düzenle -->
+      <section id="jobFormView" class="view hidden">
+        <div class="card">
+          <h2 id="jobFormTitle">Yeni İlan Ver</h2>
+          <form id="jobForm" class="stack mt-12">
+            <input type="hidden" id="editingJobId" />
+            <label>
+              İlan Başlığı
+              <input id="jobTitle" type="text" required maxlength="100" placeholder="Örn: Ön Yüz Geliştirici" />
+            </label>
+            <label>
+              Şirket Adı
+              <input id="jobCompany" type="text" required maxlength="100" placeholder="Örn: Akdeniz Teknoloji" />
+            </label>
+            <div class="grid-2">
+              <label>
+                Şirket Logo URL (isteğe bağlı)
+                <input id="jobLogoUrl" type="url" placeholder="https://.../logo.png" />
+              </label>
+              <label>
+                Kapak Görseli URL (isteğe bağlı)
+                <input id="jobImageUrl" type="url" placeholder="https://.../banner.jpg" />
+              </label>
+            </div>
+            <div class="grid-2">
+              <label>
+                Şehir
+                <input id="jobCity" type="text" required maxlength="40" />
+              </label>
+              <label>
+                Kategori
+                <input id="jobCategory" type="text" required maxlength="50" />
+              </label>
+            </div>
+            <div class="grid-2">
+              <label>
+                Çalışma Şekli
+                <select id="jobWorkType" required>
+                  <option value="tam zamanlı">Tam Zamanlı</option>
+                  <option value="yarı zamanlı">Yarı Zamanlı</option>
+                  <option value="uzaktan">Uzaktan</option>
+                  <option value="staj">Staj</option>
+                </select>
+              </label>
+              <label>
+                Maaş (isteğe bağlı)
+                <input id="jobSalary" type="text" maxlength="50" placeholder="Örn: 35.000 TL" />
+              </label>
+            </div>
+            <label>
+              Son Başvuru Tarihi
+              <input id="jobDeadline" type="date" required />
+            </label>
+            <label>
+              Açıklama
+              <textarea id="jobDescription" rows="4" required maxlength="2000"></textarea>
+            </label>
+            <label>
+              Aranan Nitelikler
+              <textarea id="jobRequirements" rows="3" required maxlength="1500"></textarea>
+            </label>
+            <div class="row-gap">
+              <button class="btn btn-primary" type="submit">İlanı Kaydet</button>
+              <button id="cancelEditJobBtn" class="btn btn-outline hidden" type="button">İptal</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- İŞVEREN: İlanlarım & Gelen Başvurular -->
+      <section id="myJobsView" class="view hidden">
+        <div class="card">
+          <h2>İlanlarım</h2>
+          <div id="myJobsList" class="stack mt-12"></div>
+        </div>
+        <div id="jobApplicationsCard" class="card mt-12 hidden">
+          <h3 id="jobApplicationsTitle">Gelen Başvurular</h3>
+          <div id="jobApplicationsList" class="stack mt-12"></div>
+        </div>
+      </section>
+
+      <!-- ORTAK: Profil (Dosya Seçerek Fotoğraf + CV Desteği) -->
+      <section id="profileView" class="view hidden">
+        <div class="card stack">
+          <div class="profile-hero">
+            <img id="profileAvatarPreview" class="avatar-lg hidden" alt="Profil fotoğrafı" />
+            <div id="profileAvatarFallback" class="avatar-lg avatar-fallback">K</div>
+            <div>
+              <h2 id="profileDisplayName" style="margin:0;">Profilim</h2>
+              <small id="profileRoleLabel" class="muted"></small>
+            </div>
+          </div>
+
+          <form id="profileForm" class="stack">
+            <label>
+              Ad Soyad
+              <input id="profileName" type="text" required maxlength="80" />
+            </label>
+            <div class="grid-2">
+              <label>
+                Telefon
+                <input id="profilePhone" type="tel" required maxlength="20" />
+              </label>
+              <label>
+                Şehir
+                <input id="profileCity" type="text" required maxlength="40" />
+              </label>
+            </div>
+            <label>
+              Profil Fotoğrafı Seç (JPG/PNG/WEBP, otomatik küçültülür)
+              <input id="profilePhotoFile" type="file" accept="image/*" />
+            </label>
+            <label>
+              Veya Profil Fotoğrafı URL (isteğe bağlı)
+              <input id="profilePhotoUrl" type="url" placeholder="https://.../profil.jpg" />
+            </label>
+            <label>
+              CV Dosyası Seç (PDF/DOC/DOCX/TXT, maks. 600 KB)
+              <input id="profileCvFile" type="file" accept=".pdf,.doc,.docx,.txt" />
+            </label>
+            <label>
+              Veya CV Bağlantısı (Drive / PDF URL)
+              <input id="profileCvUrl" type="url" placeholder="https://drive.google.com/..." />
+            </label>
+            <div id="profileCvLinkWrap" class="row-gap hidden">
+              <a id="profileCvLink" class="btn btn-outline btn-sm" target="_blank" rel="noopener noreferrer">Mevcut CV'yi Görüntüle</a>
+              <small id="profileCvMeta" class="muted"></small>
+            </div>
+            <button class="btn btn-primary btn-block" type="submit">Profili Güncelle</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- Alt Navigasyon Barı (Mobil Uygulama Hissi) -->
+      <nav id="bottomNav" class="bottom-nav"></nav>
+    </section>
+
+    <!-- İlan Detay ve Başvuru Modalı -->
+    <div id="jobModal" class="modal hidden" role="dialog" aria-modal="true">
+      <div class="modal-card stack">
+        <div class="topbar" style="margin-bottom:0;">
+          <h3 id="modalTitle"></h3>
+          <button id="closeModalBtn" class="btn btn-outline btn-sm" type="button">Kapat</button>
+        </div>
+        <div id="modalBody" class="stack"></div>
+        <form id="applyForm" class="stack hidden">
+          <label>
+            Telefon Numaranız
+            <input id="applyPhone" type="tel" required maxlength="20" />
+          </label>
+          <label>
+            CV Bağlantısı (isteğe bağlı, profilden otomatik gelir)
+            <input id="applyCvUrl" type="url" placeholder="https://drive.google.com/..." />
+          </label>
+          <label>
+            Kısa Ön Yazı
+            <textarea id="applyCoverLetter" rows="3" required maxlength="800" placeholder="Kendinizi kısaca tanıtın..."></textarea>
+          </label>
+          <button class="btn btn-primary btn-block" type="submit">Başvuruyu Gönder</button>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+  <script src="firebase-config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
